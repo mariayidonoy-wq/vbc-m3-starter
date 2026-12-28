@@ -1,4 +1,9 @@
-import { addRequest, getRequests, validateRequest } from "../../../lib/requests";
+import {
+  addRequest,
+  errorResponse,
+  getRequests,
+  validateRequest,
+} from "../../../lib/requests";
 
 export const dynamic = "force-dynamic";
 
@@ -6,10 +11,10 @@ export async function GET() {
   try {
     return Response.json({ requests: await getRequests() });
   } catch (error) {
-    console.error("GET /api/requests failed:", error);
-    return Response.json(
-      { error: "Could not load requests. Please try again." },
-      { status: 500 }
+    return errorResponse(
+      "GET /api/requests",
+      error,
+      "Could not load requests. Please try again."
     );
   }
 }
@@ -27,10 +32,10 @@ export async function POST(request) {
     const saved = await addRequest(values);
     return Response.json({ request: saved }, { status: 201 });
   } catch (error) {
-    console.error("POST /api/requests failed:", error);
-    return Response.json(
-      { error: "Could not save the request. Please try again." },
-      { status: 500 }
+    return errorResponse(
+      "POST /api/requests",
+      error,
+      "Could not save the request. Please try again."
     );
   }
 }

@@ -1,4 +1,8 @@
-import { getRequests, toCsv } from "../../../lib/requests";
+import {
+  errorResponse,
+  getRequests,
+  toCsv,
+} from "../../../lib/requests";
 
 export const dynamic = "force-dynamic";
 
@@ -15,10 +19,10 @@ export async function GET() {
       },
     });
   } catch (error) {
-    console.error("GET /api/export failed:", error);
-    return Response.json(
-      { error: "Could not export requests. Please try again." },
-      { status: 500 }
+    return errorResponse(
+      "GET /api/export",
+      error,
+      "Could not export requests. Please try again."
     );
   }
 }
